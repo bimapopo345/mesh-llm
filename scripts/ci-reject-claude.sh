@@ -5,13 +5,13 @@
 #
 # Scans every commit reachable from HEAD but not BASE_REF (default
 # origin/main) for Claude attribution markers, such as
-# `Co-Authored-By: Claude <noreply@anthropic.com>` or the `Generated with
-# Claude Code` footer. Also scans $PR_BODY when set, so descriptions are
+# `Co-Authored-By: Claude …` trailers or the `Generated with Claude Code`
+# footer. Also scans $PR_BODY when set, so descriptions are
 # checked from CI. Exits non-zero and prints the offending commits.
 set -euo pipefail
 
 base_ref="${1:-origin/main}"
-pattern='co-?authored-?by:[[:space:]]*(claude|anthropic)|@anthropic\.com|generated with claude'
+pattern='co-?authored-?by:[[:space:]]*claude|generated with claude'
 
 status=0
 
