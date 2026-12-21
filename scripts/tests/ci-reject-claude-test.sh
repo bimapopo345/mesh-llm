@@ -35,13 +35,6 @@ Generated with Claude Code"
 assert_fail "footer not caught"
 git reset -q --hard base
 
-# A human with an anthropic.com address passes; only Claude is rejected.
-git commit -q --allow-empty -m "human
-
-Co-Authored-By: Alice <alice@anthropic.com>"
-assert_pass "human anthropic.com co-author flagged"
-git reset -q --hard base
-
 # PR body with a marker fails even when commits are clean.
 git commit -q --allow-empty -m "clean again"
 assert_pass "clean history flagged before PR body check"

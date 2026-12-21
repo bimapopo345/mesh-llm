@@ -118,6 +118,8 @@ mesh-llm serve --auto --headless
 | Earn by serving paid inference | `mesh-llm plugins install Mesh-LLM/ln-payments-plugin Mesh-LLM/lexe-wallet-plugin` | [earnings.md](earnings.md) |
 | Build or contribute | `just build` | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
+> **Note on AI contributions:** Code or documentation written by Claude (Anthropic) is not accepted on this repository, attributed or not — MeshLLM is LLM research infrastructure, and [Anthropic restricts Claude's use for LLM research](https://www.anthropic.com/news/expanding-safeguards-ai-research). CI rejects Claude-attributed commits.
+
 ## How the mesh works
 
 - **Single-machine fit first.** If one node can host the full model, it serves
