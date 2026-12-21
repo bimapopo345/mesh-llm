@@ -21,6 +21,12 @@ assert_fail() { if check >/dev/null 2>&1; then echo "FAIL: $1"; exit 1; fi; }
 git commit -q --allow-empty -m "clean commit"
 assert_pass "clean commit flagged"
 
+# Prose that quotes the markers mid-sentence passes; only trailer and
+# footer lines are rejected.
+git commit -q --allow-empty -m "discusses the Claude Code generated-with footer in prose"
+assert_pass "prose quote flagged"
+git reset -q --hard base
+
 # Claude co-author trailer fails.
 git commit -q --allow-empty -m "with claude
 

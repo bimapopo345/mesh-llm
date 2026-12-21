@@ -23,7 +23,14 @@ jobs:
       - name: Scan commits and pull request description
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          base="${{ github.event.pull_request.base.sha }}"
+          case "$EVENT_NAME" in
+            push) base="$BEFORE_SHA" ;;
+            pull_request) base="$PR_BASE_SHA" ;;
+            *) base="$(git rev-parse HEAD~1)" ;;
+          esac
           git fetch --no-tags origin "$base" >/dev/null 2>&1 || true
-          scripts/ci-reject-claude.sh "${base:-origin/main}"
+          scripts/ci-reject-claude.sh "$base"
