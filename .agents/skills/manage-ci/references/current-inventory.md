@@ -8,6 +8,7 @@ workflow.
 | File | Starts on | What it does |
 |---|---|---|
 | `ci.yml` | pull request (opened, synchronize, reopened, edited), push to `main`, manual with optional `skippy_ref` | Lint, Rust tests, dependency advisories, console and public website checks, CPU host smokes on Linux, macOS and Windows |
+| `no-claude-contributions.yml` | pull request (opened, synchronize, reopened, edited, ready_for_review), push to `main`, manual | Rejects Claude-attributed commits and pull request descriptions via `scripts/ci-reject-claude.sh` |
 | `depot-rehearsal.yml` | manual on protected `main`, with Depot enabled | Build and verify the four-target Swift XCFramework on Depot and test setup on all four other Depot labels |
 | `release.yml` | manual with `version`, `canary` and optional `depot_canary` | Builds, signs, checks and publishes a release |
 | `packaging-inventory.yml` | manual with a published Mesh tag and full tag commit | Uploads an immutable inventory fixture and can dispatch a no-publish rehearsal for a prerelease |

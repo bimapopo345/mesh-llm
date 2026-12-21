@@ -14,6 +14,7 @@ lint *ARGS:
     scripts/tests/ci-skippy-ref-test.sh
     scripts/tests/ci-pin-skippy-test.sh
     scripts/tests/ci-skippy-runtime-test.sh
+    scripts/tests/ci-reject-claude-test.sh
     python3 scripts/tests/ci-cpu-host-smoke-test.py
     scripts/tests/release-skippy-runtime-test.sh
     python3 scripts/tests/ci-two-node-split-smoke-test.py

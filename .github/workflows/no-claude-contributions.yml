@@ -1,0 +1,29 @@
+name: No Claude Contributions
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reject-claude:
+    name: Reject Claude-attributed commits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan commits and pull request description
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          git fetch --no-tags origin "$base" >/dev/null 2>&1 || true
+          scripts/ci-reject-claude.sh "${base:-origin/main}"
